@@ -13,22 +13,6 @@
   "about": "1814 — проект команды Tetto на Суворовском проспекте. Здесь формат европейского городского бистро соединяется с русской гастрономической традицией.",
   "team": "Tetto",
   "chef": "Михаил Канаш",
-  "menuNote": "Подборка блюд по публикациям о бистро. Актуальное меню и наличие блюд уточняйте по телефону.",
-  "categories": [
-    { "id": "starters", "label": "Закуски" },
-    { "id": "soups", "label": "Супы" },
-    { "id": "mains", "label": "Горячее" },
-    { "id": "pasta-pizza", "label": "Паста и пицца" }
-  ],
-  "dishes": [
-    { "category": "starters", "name": "Оливье с мортаделлой" },
-    { "category": "soups", "name": "Борщ с бычьими хвостами" },
-    { "category": "mains", "name": "Киевская котлета с картофельным пюре" },
-    { "category": "starters", "name": "Тартар из говядины" },
-    { "category": "pasta-pizza", "name": "Орзо с томлёной щекой" },
-    { "category": "pasta-pizza", "name": "Пицца с крабом" },
-    { "category": "pasta-pizza", "name": "Спагетти качо-э-пеппе с пастрами" }
-  ],
   "sources": [
     { "publication": "Шампусси", "url": "https://tchannels.org/c/champussyspb/10560" },
     { "publication": "Что Где Есть в Петербурге", "url": "https://tchannels.org/c/chtogdeestvpeterburge/19060" },

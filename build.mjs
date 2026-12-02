@@ -1,22 +1,28 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const content = JSON.parse(await readFile(new URL('./content/restaurant.json', import.meta.url), 'utf8'));
-const template = await readFile(new URL('./src/index.html', import.meta.url), 'utf8');
+const [restaurantData, menuData, template] = await Promise.all(
+  ['./content/restaurant.json', './content/menu.json', './src/index.html'].map((path) =>
+    readFile(new URL(path, import.meta.url), 'utf8'),
+  ),
+);
+const content = JSON.parse(restaurantData);
+const menu = JSON.parse(menuData);
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escape = (value) => value.replace(/[&<>"']/g, (character) => entities[character]);
 const fields = Object.fromEntries(
   Object.entries(content).filter(([, value]) => typeof value === 'string').map(([key, value]) => [key, escape(value)]),
 );
+fields.menuNote = escape(menu.menuNote);
 
-const categories = [{ id: 'all', label: 'Все блюда' }, ...content.categories];
+const categories = [{ id: 'all', label: 'Все блюда' }, ...menu.categories];
 const labels = new Map(categories.map(({ id, label }) => [id, label]));
 
 fields.categoryButtons = categories.map(({ id, label }) =>
   `          <button type="button" data-filter="${escape(id)}" aria-controls="dish-list" aria-pressed="${id === 'all'}">${escape(label)}</button>`,
 ).join('\n');
 
-fields.dishItems = content.dishes.map(({ category, name }) =>
+fields.dishItems = menu.dishes.map(({ category, name }) =>
   `          <li class="dish" data-category="${escape(category)}"><span class="dish-category">${escape(labels.get(category))}</span><span class="dish-name">${escape(name)}</span></li>`,
 ).join('\n');
 
